@@ -1,0 +1,49 @@
+单元测试基础上的测试管理实验报告
+
+一、实验目标
+1. 搭建包含 Git 代码仓库、持续集成工具、Issue Tracking 的测试管理环境。
+2. 使用 Maven 配置 Java 项目，支持 build 和 test 两个目标。
+3. 在持续集成平台中执行 test 任务，完成冒烟测试。
+4. 调研缺陷管理流程，并在缺陷管理工具中登记缺陷。
+
+二、实验环境
+1. 代码仓库：GitHub
+2. 持续集成：GitHub Actions
+3. 缺陷跟踪：GitHub Issues
+4. 本地工具：git、gh CLI
+
+三、项目说明
+本实验仓库为 caizi-test-management-lab，项目采用 Maven 管理，源码位于 src/main/java，测试代码位于 src/test/java。
+build 目标使用 mvn clean package 导出完整 jar 包。
+test 目标使用 mvn test 执行单元测试。
+
+四、持续集成与冒烟测试
+仓库中配置了 .github/workflows/ci.yml 工作流。
+其中 test 作业执行 mvn -B test，build 作业执行 mvn -B clean package。
+每次 push 或 pull request 时，GitHub Actions 都会自动执行测试与构建。
+测试日志中可看到 Tests run、Failures、Errors 等信息，可作为冒烟测试依据。
+
+五、缺陷管理流程
+一般缺陷提交流程包括：
+1. 测试发现问题
+2. 验证缺陷可复现
+3. 在缺陷管理工具中提交 Bug
+4. 开发人员修复
+5. 测试人员回归验证
+6. 验证通过后关闭缺陷
+
+六、缺陷记录示例
+标题：normalizeDisplayName should handle null input gracefully
+模块：NameFormatter
+严重程度：Medium
+优先级：P1
+复现步骤：
+1. 调用 normalizeDisplayName(null)
+2. 观察程序行为
+预期结果：系统应进行空值校验并给出友好提示
+实际结果：当前实现会抛出 NullPointerException
+
+七、实验结论
+本实验完成了代码托管、持续集成、自动化测试和缺陷跟踪的基础测试管理流程搭建。
+通过 GitHub、Maven、GitHub Actions 和 GitHub Issues 的结合，可以形成一个较完整的轻量级测试管理环境。
+
